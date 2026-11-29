@@ -817,6 +817,16 @@
         });
     }
 
+    function applyUrlChange() {
+        // ?change=10 opens the what-if slider at +10%
+        const params = new URLSearchParams(location.search);
+        const change = Number(params.get("change"));
+        if (params.get("change") !== null && Number.isFinite(change) && change >= -50 && change <= 50) {
+            document.getElementById("wi-slider").value = String(Math.round(change));
+            updateSliderLabel();
+        }
+    }
+
     function init() {
         if (!window.Plotly) {
             showAlert("Plotly did not load. Check your internet connection and reload the page.");
@@ -842,6 +852,7 @@
         });
         document.getElementById("wi-slider").addEventListener("input", scheduleWhatIf);
         updateSliderLabel();
+        applyUrlChange();
         loadMlMetrics().then(function (found) {
             return found ? loadWhatIfOptions().then(function (ok) { return ok ? loadWhatIf() : null; }) : null;
         }).catch(function (err) {

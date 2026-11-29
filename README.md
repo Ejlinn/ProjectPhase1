@@ -109,16 +109,19 @@ cd "CS396 EPA Project"
 
 ### 2. Quickstart (Windows)
 
-1. Copy `.env.example` to `.env` and add your EPA API key (free from https://api.data.gov/signup/). The Gemini key is optional.
-2. Run `setup.bat` once. It creates `venv`, installs packages, loads the TRACI factors, and trains the models if data is present.
-3. Load the multi-state daily data (about 2 hours, needs the API key), then train the models:
+1. Run `setup.bat` once. It creates `venv`, installs packages, copies the **starter data** into `instance/epa_data.db`, loads the TRACI factors, and trains the models (about 1 minute).
+2. Start the app with `run_app.bat` and open http://127.0.0.1:5000/dashboard.
 
-   ```bat
-   venv\Scripts\python.exe scripts\fetch_campd_hourly.py
-   venv\Scripts\python.exe train_model.py
-   ```
+That is all you need to run it. The starter data (`data/seed/epa_seed.db`, 17 MB) has every daily record for **Kentucky and West Virginia, 2024–2025** (about 100,000 rows). No API key is needed.
 
-4. Start the app with `run_app.bat` and open http://127.0.0.1:5000/dashboard.
+**Optional: all six states.** Copy `.env.example` to `.env`, add an EPA API key (free from https://api.data.gov/signup/), then run the download (about 2 hours) and retrain:
+
+```bat
+venv\Scripts\python.exe scripts\fetch_campd_hourly.py
+venv\Scripts\python.exe train_model.py
+```
+
+Screenshots of every dashboard section, with talking points, are in `docs/screenshots/`.
 
 Run the tests with `venv\Scripts\python.exe -m pytest -q`. Tests use a temporary database, never `instance/epa_data.db`.
 

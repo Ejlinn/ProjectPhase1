@@ -53,6 +53,8 @@ PHASE2_PROGRESS.md has the longer write-up from the first Phase 2 pass.
 - **Exports with metadata:** "Download data (JSON)" buttons for the statistics and TRACI summary, the derived indicators, the distribution and correlation, the model results, and the sensitivity and scenario results. Each file includes the export time, filters, units, indicator definitions, and (for model files) the model, features, and training and test dates.
 - **Reproducible filters:** dashboard filters are written to the URL, so a bookmarked or shared link reopens the same view.
 - **`.env.example`:** template for the API keys. Copy it to `.env`.
+- **Starter data in git:** `data/seed/epa_seed.db` (17 MB) holds every record for KY and WV, 2024–2025, plus the TRACI factors. `setup.bat` and `run_app.bat` copy it to `instance/epa_data.db` when no database exists, so a fresh clone runs without an API key. Rebuild it with `scripts/build_seed_db.py`. Training on it takes about a minute and gives the same KY and WV results as the full database.
+- **Screenshots:** `docs/screenshots/` has one image per dashboard section with talking points. `?change=10` in the dashboard URL opens the what-if slider at +10%.
 
 ## Model results (test = latest 20% of days, 2025-08-08 to 2025-12-31)
 

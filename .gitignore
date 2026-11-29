@@ -4,3 +4,6 @@ __pycache__/
 *.db
 instance/
 models_saved/
+
+# small starter database kept in git (see scripts/build_seed_db.py)
+!data/seed/epa_seed.db
