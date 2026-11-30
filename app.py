@@ -682,9 +682,14 @@ def warm_up():
     try:
         with app.app_context():
             from services import analytics_service as analytics, ml_service, sensitivity_service
-            filters = analytics.parse_filters({})  # the same "no filters" value the routes build
-            analytics.filter_options()
+            options = analytics.filter_options()
+            # the page opens on the main daily dataset, so warm that view (built the same way the routes build it)
+            default = options.get("default_dataset_id")
+            filters = analytics.parse_filters({"dataset_id": str(default)} if default else {})
             analytics.summary(filters)
+            analytics.emissions_over_time(filters)
+            analytics.top_emitters(filters)
+            analytics.heat_vs_co2(filters)
             analytics.derived_indicators(filters)
             analytics.distribution(filters)
             ml_service.latest_metrics()

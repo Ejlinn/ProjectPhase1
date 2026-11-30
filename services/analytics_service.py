@@ -563,6 +563,12 @@ def filter_options():
     facilities = [{"id": fid, "name": name or fid} for fid, name in
                   db.session.query(f.facility_id, func.max(f.facility_name))
                   .group_by(f.facility_id).order_by(f.facility_id).all()]
-    value = {"years": years, "states": states, "fuels": fuels, "datasets": datasets, "facilities": facilities}
+    # the dataset with the most daily unit rows is the main one; the dashboard opens on it, because
+    # hourly and annual uploads mixed into a daily chart show up as spikes and squash the scale
+    daily = (db.session.query(f.dataset_id, func.count())
+             .filter(f.record_hour.is_(None), func.length(f.record_date) == 10)
+             .group_by(f.dataset_id).order_by(func.count().desc()).first())
+    value = {"years": years, "states": states, "fuels": fuels, "datasets": datasets, "facilities": facilities,
+             "default_dataset_id": daily[0] if daily else None}
     _options_cache.update(key=key, value=value)
     return value

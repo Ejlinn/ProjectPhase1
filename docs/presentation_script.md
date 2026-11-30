@@ -25,7 +25,7 @@ We also use the EPA's TRACI 2.2 factors to turn emissions into environmental imp
 
 **[Change the State filter to KY.]**
 
-"Every filter at the top updates every number and chart on the page. The filters also go into the address bar, so you can bookmark or share a view."
+"The page opens on the daily CAMPD dataset. Every filter at the top updates every number and chart on the page. The filters also go into the address bar, so you can bookmark or share a view."
 
 **[Point at the URL, then set State back to All states.]**
 
@@ -117,7 +117,7 @@ One important point: **this shows how the model responds, not real-world cause a
 - We tested on one time period, so the scores could change with a different split.
 - The forecast is for one unit for one day. Days when a unit was off are left out, so it doesn't predict restarts.
 - Our data doesn't include unit type, pollution-control technology, or operating time, so we can't filter or compare by those.
-- Kentucky's 2025 total includes one dataset of annual totals, which inflates that year. The per-megawatt-hour indicators aren't affected.
+- We also have an hourly upload and an annual-totals upload from Phase 1. They're a different granularity, so the page opens on the daily data. If you pick "All datasets", the annual totals show up as one big spike.
 - The what-if tool changes one thing at a time, and in real life those inputs move together."
 
 ## 9. Close (15 seconds)

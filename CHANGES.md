@@ -140,3 +140,4 @@ Versions are the ones pinned in `requirements.txt`. Licenses are from the projec
 - The dashboard cache now lasts an hour instead of 2 minutes. It still resets as soon as the data changes.
 - Measured: the whole Data Analytics page loads in about 2 seconds, down from 10–30.
 - `docs/presentation_script.md` is a read-aloud script for the live demo.
+- The dashboard now opens on the main daily dataset (#3). With "All datasets", dataset #2's annual totals showed as a 60-million-ton spike on the daily time series and squashed the heat-input scatter to the bottom of the chart. Picking "All datasets" still shows everything. The model chart's y-axis title was shortened so it is no longer cut off.

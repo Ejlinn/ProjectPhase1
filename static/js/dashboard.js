@@ -22,6 +22,8 @@
     // the last response behind each "Download data" button, so the export matches what is on screen
     const lastData = {};
     let lastDistribution = null;
+    // the main daily dataset; the page opens on it unless the address bar picks another
+    let defaultDataset = "";
 
     // ---------- small helpers ----------
 
@@ -124,6 +126,7 @@
             fillSelect("f-fuel", options.fuels.map(function (s) { return { v: s }; }), "v", function (i) { return i.v; });
             fillSelect("f-dataset", options.datasets, "id", function (i) { return i.label; });
             fillSelect("f-facility", options.facilities, "id", function (i) { return i.name + " (" + i.id + ")"; });
+            defaultDataset = options.default_dataset_id ? String(options.default_dataset_id) : "";
         } catch (err) {
             showAlert("Could not load filter options: " + err.message);
         }
@@ -484,7 +487,7 @@
               customdata: names, hovertemplate: "%{customdata}<br>RMSE %{y:,.1f}<extra></extra>" }
         ], Object.assign({}, CHART_LAYOUT, {
             height: 300, barmode: "group", margin: { l: 60, r: 20, t: 20, b: 90 },
-            yaxis: { title: "Error on test days (short tons), lower is better" },
+            yaxis: { title: "Test error (short tons)" },
             legend: { orientation: "h", y: -0.4 }
         }), PLOT_CONFIG);
 
@@ -840,11 +843,17 @@
             ["f-year", "f-state", "f-fuel", "f-dataset", "f-facility"].forEach(function (id) {
                 document.getElementById(id).value = "";
             });
+            document.getElementById("f-dataset").value = defaultDataset;
             refreshAll();
         });
         document.getElementById("ind-metric").addEventListener("change", renderIndicatorChart);
         document.getElementById("dist-view").addEventListener("change", renderDistribution);
-        loadFilterOptions().then(function () { applyUrlFilters(); return refreshAll(); });
+        loadFilterOptions().then(function () {
+            // ?dataset_id= (even empty, for all datasets) overrides the default daily dataset
+            if (!new URLSearchParams(location.search).has("dataset_id")) document.getElementById("f-dataset").value = defaultDataset;
+            applyUrlFilters();
+            return refreshAll();
+        });
         document.getElementById("ml-state").addEventListener("change", function (e) { changeModelState(e.target.value); });
         document.getElementById("wi-state").addEventListener("change", function (e) { changeModelState(e.target.value); });
         ["wi-facility", "wi-input", "wi-model"].forEach(function (id) {
