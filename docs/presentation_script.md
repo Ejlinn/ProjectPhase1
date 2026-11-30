@@ -1,7 +1,7 @@
 # Live presentation script: epaData Phase 2
 
 About 8 to 10 minutes. **Bold lines in brackets are things to do on screen.** Everything else is what to say.
-The numbers below are what the live app shows (Kentucky and West Virginia, 2024–2025).
+The numbers below are what the live app shows (Kentucky, West Virginia, Indiana, and Ohio, 2024–2025).
 
 **Before class:** double-click `run_app.bat` about 5 minutes early. Wait until the window says "Dashboard data is ready", then open http://127.0.0.1:5000/dashboard once so the browser has Plotly loaded. Leave the slider at 0.
 
@@ -19,7 +19,7 @@ In Phase 2 we turned it into an analysis tool. The question we wanted to answer 
 
 **[Click Data Analytics in the nav bar.]**
 
-"Our data comes from the EPA's CAMPD API. We pulled hourly emissions for every unit and rolled them up to one row per unit per day. For the live demo we're running Kentucky and West Virginia for 2024 and 2025, which is about a hundred thousand unit-days. Our full run covered six states and about 700,000 rows, and our slides use that.
+"Our data comes from the EPA's CAMPD API. We pulled hourly emissions for every unit and rolled them up to one row per unit per day. For the live demo we're running four states, Kentucky, West Virginia, Indiana, and Ohio, for 2024 and 2025, which is about 270,000 unit-days. Our full run covered six states and about 700,000 rows, and our slides use that.
 
 We also use the EPA's TRACI 2.2 factors to turn emissions into environmental impact numbers."
 
@@ -35,7 +35,7 @@ We also use the EPA's TRACI 2.2 factors to turn emissions into environmental imp
 
 "Section A is our descriptive statistics: count, missing values, mean, median, variance, standard deviation, quartiles, and IQR for CO₂, SO₂, NOₓ, heat input, and gross load.
 
-Two things to notice. First, the mean CO₂ is about 5,700 tons per unit-day but the median is only about 2,600, so the data is very skewed: a few big coal units dominate. Second, about half the rows have no CO₂. That's not an error. Those are days when a unit wasn't running. **We count them as missing, not as zero**, so they don't drag the averages down."
+Two things to notice. First, the mean CO₂ is about 3,800 tons per unit-day but the median is only about 2,600, so the data is very skewed: a few big coal units dominate. Second, about half the rows have no CO₂. That's not an error. Those are days when a unit wasn't running. **We count them as missing, not as zero**, so they don't drag the averages down."
 
 ## 4. Two visualizations (2 minutes)
 
@@ -49,7 +49,7 @@ Two things to notice. First, the mean CO₂ is about 5,700 tons per unit-day but
 
 **[Scroll to B2. Point at the indicator table and the box plot or histogram.]**
 
-"We also calculate normalized indicators. Kentucky emits about 0.86 tons of CO₂ per megawatt-hour, and West Virginia about 0.95, which fits two coal-heavy states. Heat rate is about 9.3 to 9.5 mmBtu per megawatt-hour. If gross load is missing or zero, the ratio stays blank instead of turning into zero."
+"We also calculate normalized indicators. West Virginia emits about 0.95 tons of CO₂ per megawatt-hour and Kentucky about 0.86, which fits two coal-heavy states. Ohio is lowest, about 0.6, because more of its power comes from natural gas. Heat rate runs from about 8 in Ohio to 9.5 in West Virginia, in mmBtu per megawatt-hour. If gross load is missing or zero, the ratio stays blank instead of turning into zero."
 
 **[Optional, point at TRACI summary in Section B.]**
 

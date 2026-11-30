@@ -133,7 +133,7 @@ Versions are the ones pinned in `requirements.txt`. Licenses are from the projec
 
 ## Fourth update (demo speed)
 
-- The local demo database is now the KY and WV starter data (about 102,000 rows instead of 702,000). The full six-state database is kept in `instance/backups/`, and the four other state models in `models_saved/full_data_backup/`. The results table above still comes from the full run.
+- The local demo database now has four states, KY, WV, IN, and OH (about 274,000 rows instead of 702,000). The full six-state database is kept in `instance/backups/`, and the PA and TX models in `models_saved/full_data_backup/`. The results table above still comes from the full run. The starter data in git is still KY and WV only.
 - The app warms its caches in the background at startup and prints "Dashboard data is ready" when done.
 - Saved models and parsed model results are kept in memory, so moving the what-if slider no longer reloads a 4 MB file each time.
 - The actual-vs-forecast chart uses a regular scatter instead of WebGL, which removed a 4-second freeze on the first page load.
