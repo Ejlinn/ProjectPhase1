@@ -674,5 +674,32 @@ def fetch_live_api():
         
     return redirect(url_for('upload'))
 
+def warm_up():
+    """Fill the dashboard caches in the background right after startup, so the first visit to
+    Data Analytics does not wait for scikit-learn to load or for the first database scans."""
+    import time
+    started = time.time()
+    try:
+        with app.app_context():
+            from services import analytics_service as analytics, ml_service, sensitivity_service
+            filters = analytics.parse_filters({})  # the same "no filters" value the routes build
+            analytics.filter_options()
+            analytics.summary(filters)
+            analytics.derived_indicators(filters)
+            analytics.distribution(filters)
+            ml_service.latest_metrics()
+            for state in ml_service.trained_states():
+                ml_service.latest_metrics(state)
+                try:
+                    sensitivity_service.sensitivity(state)
+                except (FileNotFoundError, ValueError):
+                    pass
+        print(f"Dashboard data is ready ({time.time() - started:.0f} s).")
+    except Exception as exc:  # warming is only a speed-up; the pages still work without it
+        print(f"Dashboard warm-up skipped: {exc}")
+
+
 if __name__ == "__main__":
+    import threading
+    threading.Thread(target=warm_up, daemon=True).start()
     app.run(debug=True, use_reloader=False)

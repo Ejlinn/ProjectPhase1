@@ -45,6 +45,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sqlalchemy import func
+from sqlalchemy.orm import defer
 
 from models import FacilityRecord, ModelRun, db
 
@@ -391,7 +392,18 @@ def load_artifact(path=None, state=None):
     path = Path(path)
     if not path.exists():
         raise FileNotFoundError(f"No saved model at {path}. Run `python train_model.py` first.")
-    return joblib.load(path)
+    # loading a model file takes about a second, and the what-if slider asks for it on every move,
+    # so keep it until the file changes (retraining writes a new file with a new modified time)
+    stat = path.stat()
+    key = (str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+    if key not in _artifact_cache:
+        if len(_artifact_cache) > 12:
+            _artifact_cache.clear()
+        _artifact_cache[key] = joblib.load(path)
+    return _artifact_cache[key]
+
+
+_artifact_cache = {}
 
 
 def _is_missing(value):
@@ -458,7 +470,8 @@ def trained_states():
 
 def latest_metrics(state=None):
     """The most recent training run (for one state, or the newest overall) as a dict, or None."""
-    query = ModelRun.query.filter(ModelRun.state.isnot(None))
+    # the saved predictions are large, so only read them when the run is not cached yet
+    query = ModelRun.query.options(defer(ModelRun.predictions_json)).filter(ModelRun.state.isnot(None))
     if state:
         query = query.filter(ModelRun.state == state.strip().upper())
     elif query.filter(ModelRun.state == DEFAULT_STATE).first() is not None:
@@ -466,11 +479,16 @@ def latest_metrics(state=None):
     run = query.order_by(ModelRun.id.desc()).first()
     if run is None:
         return None
+    # ids can be reused after rows are deleted, so the key includes the run's own contents
+    cache_key = (run.id, run.trained_at, run.metrics_json)
+    if cache_key in _metrics_cache:
+        # a finished run never changes, so the parsed result can be reused
+        return dict(_metrics_cache[cache_key], states_trained=trained_states())
     all_predictions = json.loads(run.predictions_json) if run.predictions_json else []
     # the charts only need a sample, so the response stays small
     step = max(1, len(all_predictions) // MAX_PREDICTIONS_SHOWN)
     extra = json.loads(run.extra_json) if run.extra_json else {}
-    return {
+    result = {
         "run_id": run.id, "state": run.state, "trained_at": run.trained_at,
         "selected_model": run.selected_model, "sensitivity_model": extra.get("sensitivity_model"),
         "target": run.target, "target_units": run.target_units, "split_method": run.split_method,
@@ -483,3 +501,8 @@ def latest_metrics(state=None):
         "notes": run.notes or "", "artifact_path": run.artifact_path,
         "states_trained": trained_states(),
     }
+    _metrics_cache[cache_key] = result
+    return dict(result)
+
+
+_metrics_cache = {}

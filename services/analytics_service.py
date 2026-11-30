@@ -88,7 +88,8 @@ def _filtered_query(filters):
     return query
 
 
-FRAME_CACHE_SECONDS = 120
+# the key already changes when the data does (see _data_version), so the time limit is only a safety net
+FRAME_CACHE_SECONDS = 3600
 _frame_cache = {"key": None, "frame": None, "loaded_at": 0.0}
 _frame_lock = threading.Lock()
 

@@ -513,7 +513,7 @@
         const hi = Math.max.apply(null, preds.map(function (p) { return Math.max(p.actual, p.predicted); }));
         Plotly.react("chart-ml-pred", [
             {
-                type: "scattergl", mode: "markers", name: "Unit-days",
+                type: "scatter", mode: "markers", name: "Unit-days",
                 x: preds.map(function (p) { return p.actual; }),
                 y: preds.map(function (p) { return p.predicted; }),
                 text: preds.map(function (p) { return "Facility " + p.facility_id + ", unit " + p.unit_id + ", " + p.date; }),

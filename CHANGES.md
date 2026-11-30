@@ -130,3 +130,13 @@ Versions are the ones pinned in `requirements.txt`. Licenses are from the projec
 - Year-over-year totals in KY include dataset #2 (annual totals for 2025), so the 2024 to 2025 change in KY total CO₂ is inflated. Filter to dataset #3 for a like-for-like comparison. The intensity ratios are not affected, because those annual rows have no gross load.
 - Unit type, control technology, and operating time are not in the data we store, so the dashboard cannot filter or compare by them.
 - The fuel-switch scenario only changes the fuel label. The unit's history stays the same, and tree models may barely react, so read it as a model check, not a real fuel switch.
+
+## Fourth update (demo speed)
+
+- The local demo database is now the KY and WV starter data (about 102,000 rows instead of 702,000). The full six-state database is kept in `instance/backups/`, and the four other state models in `models_saved/full_data_backup/`. The results table above still comes from the full run.
+- The app warms its caches in the background at startup and prints "Dashboard data is ready" when done.
+- Saved models and parsed model results are kept in memory, so moving the what-if slider no longer reloads a 4 MB file each time.
+- The actual-vs-forecast chart uses a regular scatter instead of WebGL, which removed a 4-second freeze on the first page load.
+- The dashboard cache now lasts an hour instead of 2 minutes. It still resets as soon as the data changes.
+- Measured: the whole Data Analytics page loads in about 2 seconds, down from 10–30.
+- `docs/presentation_script.md` is a read-aloud script for the live demo.
