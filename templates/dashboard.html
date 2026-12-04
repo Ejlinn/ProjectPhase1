@@ -56,7 +56,7 @@
 
     <!-- SECTION A: DESCRIPTIVE STATISTICS -->
     <h2 class="h4 mt-2">A. Descriptive statistics</h2>
-    <p class="small text-secondary">Sample variance and standard deviation (n − 1). Values are blank when there are not enough valid numbers.</p>
+    <p class="small text-secondary">These numbers summarize the records you have selected. Each one is explained in the table below. Values are blank when there are not enough valid numbers.</p>
 
     <div class="row g-3 mb-3" data-intro="Headline numbers for the filtered records. Variance is in squared short tons, so it looks big." data-step="102">
         <div class="col-6 col-lg-2"><div class="card kpi-card p-3 h-100"><div class="kpi-label">Records</div><div class="kpi-value" id="kpi-records">–</div><div class="kpi-unit" id="kpi-records-sub">rows with CO₂</div></div></div>
@@ -82,10 +82,29 @@
             </table>
         </div>
         <div id="quality-notes" class="small text-secondary mt-3"></div>
+        <div class="small mt-3" id="stats-glossary">
+            <p class="fw-semibold mb-1">What each measure means</p>
+            <ul class="mb-0">
+                <li><strong>Valid / Missing:</strong> how many records have a usable number. Missing means no reading (for example, the unit was off that day). Missing is not counted as zero.</li>
+                <li><strong>Mean:</strong> the average. Add all the values and divide by how many there are. A few very large units can pull it up.</li>
+                <li><strong>Median:</strong> the middle value when the records are sorted, so half are above it and half are below. It is not pulled up by a few huge units.</li>
+                <li><strong>Variance:</strong> how spread out the values are, measured in squared units. It is hard to read directly, so use standard deviation instead.</li>
+                <li><strong>Std dev (standard deviation):</strong> the typical distance of a value from the mean, in the same units as the data. A bigger number means more spread.</li>
+                <li><strong>Min / Max:</strong> the smallest and largest value.</li>
+                <li><strong>Q1 / Q3 (quartiles):</strong> Q1 is the value that 25% of records fall below. Q3 is the value that 75% fall below.</li>
+                <li><strong>IQR (interquartile range):</strong> Q3 minus Q1. It is the spread of the middle half of the records, so extreme values do not affect it.</li>
+                <li><strong>Total CO₂ and Records (top cards):</strong> the sum of all CO₂ values, and how many records have a CO₂ value.</li>
+            </ul>
+        </div>
     </div>
 
     <!-- SECTION B: CHARTS -->
     <h2 class="h4 mt-4">B. Emissions charts</h2>
+    <div class="small text-secondary mb-2">
+        <p class="mb-1"><strong>Emissions over time:</strong> the total of the selected pollutant for each reporting period. The line rises when plants burn more fuel, usually in summer and winter.</p>
+        <p class="mb-1"><strong>Top emitters:</strong> the units or states with the largest totals for the selected pollutant.</p>
+        <p class="mb-0"><strong>TRACI impact:</strong> EPA's TRACI 2.2 method converts each pollutant into an environmental effect. Global warming is in kg of CO₂ equivalent, and acidification is in kg of SO₂ equivalent. These are impact scores, not raw masses.</p>
+    </div>
     <div class="row g-3">
         <div class="col-lg-6">
             <div class="card p-3 h-100" data-intro="Emissions by reporting period. A line only appears when the selection has more than one period." data-step="104">
@@ -157,6 +176,14 @@
     </div>
 
     <!-- SECTION B2: DERIVED INDICATORS, DISTRIBUTIONS, CORRELATION -->
+    <div class="small text-secondary mb-2">
+        <p class="mb-1"><strong>CO₂ intensity (t/MWh):</strong> tons of CO₂ emitted for each megawatt-hour of electricity made. Lower means cleaner power.</p>
+        <p class="mb-1"><strong>SO₂ and NOₓ intensity (lb/MWh):</strong> pounds of that pollutant for each megawatt-hour made.</p>
+        <p class="mb-1"><strong>Heat rate (mmBtu/MWh):</strong> how much fuel energy a plant burns to make one megawatt-hour. Lower means a more efficient plant. <strong>Heat rate change</strong> shows how much this moved from the previous year.</p>
+        <p class="mb-1"><strong>Histogram:</strong> counts how many unit-days fall in each CO₂ range. Bins are log-spaced because a few large units would otherwise hide everything else.</p>
+        <p class="mb-1"><strong>Box plot:</strong> the box covers the middle half of the values, the line inside is the median, and the dots are unusually large or small values.</p>
+        <p class="mb-0"><strong>Correlation:</strong> how closely two measures move together, from −1 to 1. Near 1 means they rise and fall together. CO₂ and heat input are close to 1 because CO₂ is calculated from heat input.</p>
+    </div>
     <h2 class="h4 mt-4">B2. Derived indicators and distributions</h2>
     <div class="row g-3">
         <div class="col-12">
@@ -245,6 +272,15 @@
                     </table>
                 </div>
                 <div class="small mt-2" id="ml-details"></div>
+                <div class="small text-secondary mt-2">
+                    <p class="mb-1"><strong>Test MAE:</strong> the average size of the forecast miss, in short tons, on days the model never saw. Lower is better.</p>
+                    <p class="mb-1"><strong>Test RMSE:</strong> like MAE, but large misses count more. Also in short tons. Lower is better.</p>
+                    <p class="mb-1"><strong>Test R²:</strong> the share of day-to-day ups and downs the model explains. 1 is perfect. 0 means no better than always guessing the average.</p>
+                    <p class="mb-1"><strong>CV RMSE:</strong> the same error measure on earlier slices of the training days. It is used to pick the model, so the test days stay untouched.</p>
+                    <p class="mb-1"><strong>Baseline (copy yesterday):</strong> predicts today's CO₂ equals yesterday's. Every model has to beat this to be useful.</p>
+                    <p class="mb-1"><strong>Ridge:</strong> a straight-line formula, one weight per input. <strong>Random Forest:</strong> many decision trees that vote on the answer, so it can follow curved patterns. <strong>Gradient Boosting:</strong> trees built one after another, each fixing the last one's mistakes.</p>
+                    <p class="mb-0"><strong>Same-day heat input (reference only):</strong> adds today's heat input. It scores R² 0.998, but that is cheating, because CO₂ is calculated from heat input. It is shown to explain why we leave it out.</p>
+                </div>
                 <div class="chart-box mt-2" id="chart-ml-compare"></div>
                 <div class="d-flex justify-content-end gap-2 mt-1"><button class="btn btn-outline-secondary btn-sm data-btn" data-key="model" data-name="model_results" type="button">Download results (JSON)</button><button class="btn btn-outline-secondary btn-sm export-btn" data-target="chart-ml-compare" data-name="model_comparison" type="button">Export PNG</button></div>
             </div>
@@ -262,7 +298,13 @@
     <!-- SECTION D: WHAT-IF SENSITIVITY -->
     <h2 class="h4 mt-4">D. What-if sensitivity</h2>
     <div class="card p-3 mb-3" id="whatif-panel" data-intro="What-if sensitivity. Pick a state and an input, then move the bar. The input changes by that percent, the forecast CO₂ is recalculated, and the page shows how much the forecast moved. Everything else stays at a typical recent value." data-step="111">
-        <p class="small text-secondary mb-2">Start from a typical recent unit-day. Move one input up or down and see how the forecast CO₂ responds. Sensitivity is the percent change in the forecast for a 1% change in the input.</p>
+        <p class="small text-secondary mb-2">Start from a typical recent unit-day. Move one input up or down and see how the forecast CO₂ responds.</p>
+    <div class="small text-secondary mb-2">
+        <p class="mb-1"><strong>Baseline forecast:</strong> the CO₂ the model predicts for that typical unit-day with no change.</p>
+        <p class="mb-1"><strong>Sensitivity:</strong> the percent change in the forecast for each 1% change in the input. A value of 1.17 means a 1% increase in the input raises the forecast by about 1.17%.</p>
+        <p class="mb-1"><strong>Curve:</strong> the forecast across inputs from −50% to +50%. The red part is outside the range the model learned from, so treat it with caution.</p>
+        <p class="mb-0"><strong>Scenarios:</strong> named changes (for example, a busy week or a fuel switch) compared against the baseline forecast.</p>
+    </div>
         <div class="row g-2 mb-3">
             <div class="col-6 col-lg-2">
                 <label for="wi-state" class="form-label small mb-0">State</label>
@@ -294,6 +336,9 @@
         </div>
         <div class="small mb-2" id="wi-basis"></div>
         <ul class="small text-danger mb-2" id="wi-warnings"></ul>
+        <div class="small text-secondary mb-2">
+            <p class="mb-1"><strong>Input comparison (bars):</strong> each bar moves one input up or down by 10% on its own and shows how far the forecast moves. Longer bars mean the forecast depends more on that input.</p>
+        </div>
         <div class="row g-3">
             <div class="col-lg-6">
                 <div class="chart-box" id="chart-wi-curve"></div>
